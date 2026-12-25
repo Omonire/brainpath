@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const BRAIN_PARTS = [
   { id: 'hippocampus', name: 'Hippocampus', emoji: '🧠', desc: 'This part helps you make new memories. When you learn something, it stores it here first.', fun: 'It is shaped like a seahorse!' },
@@ -18,63 +19,33 @@ export function Learn() {
   return (
     <div className="page">
       <div className="container">
-        <h1>How your brain learns</h1>
-        <p style={{ marginBottom: 32 }}>
-          Your brain is made of tiny cells called neurons. When you learn, these cells connect to
-          each other. The more you practice, the stronger the connections get. This is called
-          <strong> neuroplasticity</strong> — your brain can change and grow at any age.
-        </p>
-
-        <h2>Click a part to learn about it</h2>
-        <div className="grid-3" style={{ marginBottom: 32 }}>
+        <div className="page-intro"><span className="eyebrow">EXPLORE THE SCIENCE</span><h1>How your brain learns</h1></div>
+        <p style={{ marginBottom: 32 }}>Your brain is made of tiny cells called neurons. When you learn, these cells connect to each other. The more you practice, the stronger the connections get. This is called <strong>neuroplasticity</strong> — your brain can change and grow at any age.</p>
+        <h2>Choose a brain part to explore</h2>
+        <div className="grid-3 brain-grid" style={{ marginBottom: 32 }}>
           {BRAIN_PARTS.map((p) => (
-            <button
-              key={p.id}
-              className="card brain-part"
-              style={{ textAlign: 'left', cursor: 'pointer' }}
-              onClick={() => setSelected(p.id)}
-            >
-              <div style={{ fontSize: '2rem', marginBottom: 8 }}>{p.emoji}</div>
-              <h3>{p.name}</h3>
-              <p style={{ fontSize: '0.9rem' }}>{p.desc.slice(0, 60)}...</p>
+            <button key={p.id} className={`card brain-part ${selected === p.id ? 'brain-part-selected' : ''}`} style={{ textAlign: 'left' }} onClick={() => setSelected(p.id)} aria-pressed={selected === p.id}>
+              <div className="brain-part-top"><span className="brain-part-emoji">{p.emoji}</span><span className="brain-part-plus">{selected === p.id ? '✓' : '+'}</span></div>
+              <h3>{p.name}</h3><p style={{ fontSize: '0.9rem' }}>{p.desc.slice(0, 66)}…</p>
             </button>
           ))}
         </div>
-
-        {part && (
-          <div className="card" style={{ marginBottom: 32 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
-              <span style={{ fontSize: '2.5rem' }}>{part.emoji}</span>
-              <h2 style={{ margin: 0 }}>{part.name}</h2>
-            </div>
-            <p style={{ marginBottom: 12 }}>{part.desc}</p>
-            <p style={{ fontStyle: 'italic', color: 'var(--blue)' }}>Fun fact: {part.fun}</p>
-          </div>
-        )}
-
-        <div className="card" style={{ marginBottom: 32 }}>
+        {part && <div className="card selected-part-panel" aria-live="polite">
+          <div className="selected-part-title"><span>{part.emoji}</span><div><span className="eyebrow">SELECTED BRAIN PART</span><h2>{part.name}</h2></div></div>
+          <p style={{ marginBottom: 12 }}>{part.desc}</p><p className="fun-fact">Fun fact: {part.fun}</p>
+        </div>}
+        <div className="card learning-steps" style={{ marginBottom: 32 }}>
           <h2>How learning works (in 4 steps)</h2>
           <div className="grid-2" style={{ marginTop: 16 }}>
             {[
               { n: '1', title: 'You try something', body: 'You attempt a problem or skill. Your brain sends signals through neurons.' },
-              { n: '2', title: 'You make mistakes', body: 'Wrong answers create weak connections. Right answers strengthen them.' },
-              { n: '3', title: 'You practice', body: 'Repeating the skill makes the connection stronger and faster.' },
-              { n: '4', title: 'You remember', body: 'The connection becomes so strong that you can do it without thinking.' },
-            ].map((s) => (
-              <div key={s.n} style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                <span style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--blue)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, flex: 'none' }}>{s.n}</span>
-                <div>
-                  <h3 style={{ marginBottom: 4 }}>{s.title}</h3>
-                  <p style={{ fontSize: '0.9rem' }}>{s.body}</p>
-                </div>
-              </div>
-            ))}
+              { n: '2', title: 'You make mistakes', body: 'Mistakes give your brain feedback. Corrective practice helps refine the connections.' },
+              { n: '3', title: 'You practice', body: 'Repeating the skill helps the connection become stronger and more efficient.' },
+              { n: '4', title: 'You remember', body: 'With practice and rest, the skill can become easier to recall and use.' },
+            ].map((s) => <div key={s.n} className="step-row"><span className="step-number">{s.n}</span><div><h3>{s.title}</h3><p style={{ fontSize: '0.9rem' }}>{s.body}</p></div></div>)}
           </div>
         </div>
-
-        <div style={{ textAlign: 'center' }}>
-          <a href="/train" className="btn btn-primary">Next: Train an AI</a>
-        </div>
+        <div className="page-actions"><Link to="/train" className="btn btn-primary">Next: Train an AI ↗</Link><Link to="/memory" className="btn btn-ghost">Try the memory game</Link></div>
       </div>
     </div>
   );
