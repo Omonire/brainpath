@@ -40,12 +40,7 @@ export function Landing() {
           <div className="float-label label-top"><span className="label-pulse" /> ELECTRICAL ACTIVITY</div>
           <div className="float-label label-bottom">CEREBRUM <small>cortical pathways</small></div>
           <button className="stimulate-button" onClick={stimulate}>⚡ Send a neural signal</button>
-          <a
-            className="model-credit"
-            href="https://openneuro.org/datasets/ds006128/versions/1.0.11"
-            target="_blank"
-            rel="noreferrer"
-          >Anatomy atlas: OpenNeuro ds006128 · CC0 1.0</a>
+          <span className="model-credit">BRAINPATH ORIGINAL · PROCEDURAL CORTEX</span>
         </div>
         <div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
       </section>
@@ -81,7 +76,7 @@ export function Landing() {
           <span className="eyebrow">A QUICK EXPERIMENT</span>
           <h2>Learning is a series of <em>connections.</em></h2>
           <p>Tap the button to send a signal through the network. Each pulse lights up a different node — a tiny visual metaphor for connected ideas.</p>
-          <button className="btn btn-primary" onClick={stimulate}>Send a signal <span>↗</span></button>
+          <Link to="/learn" className="btn btn-primary">Send a signal <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="mini-network" aria-hidden="true">
           {Array.from({ length: 9 }, (_, i) => <span key={i} className={'mini-node mini-' + i + ((pulse || activeNode === i % 6) ? ' mini-lit' : '')} />)}
