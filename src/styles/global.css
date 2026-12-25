@@ -144,3 +144,29 @@ input[type=range]{accent-color:var(--blue)}
 @media(max-width:900px){.hero3d{grid-template-columns:1fr;min-height:auto;text-align:center;padding:70px 26px 85px}.hero-copy{margin:auto}.hero-copy>p{margin-left:auto;margin-right:auto}.hero-actions,.hero-proof{justify-content:center}.brain-stage{min-height:470px;width:min(100%,560px);margin:0 auto}.feature-grid{grid-template-columns:repeat(2,1fr)}.interactive-strip{margin-left:24px;margin-right:24px}}
 @media(max-width:640px){.nav-inner{padding:11px 18px}.nav-links,.nav-cta{display:none}.mobile-menu-toggle{display:block;color:var(--ink);font-size:1.35rem;padding:5px 8px;border-radius:8px}.mobile-nav{display:flex;flex-direction:column;padding:8px 18px 16px;border-top:1px solid var(--line);background:#0b1324}.mobile-nav a{display:flex;justify-content:space-between;padding:12px 4px;color:var(--muted);border-bottom:1px solid var(--line)}.mobile-nav a.active{color:#fff}.container{padding:0 18px}.page{padding:38px 0 60px}.card{padding:20px;border-radius:16px}.hero3d{padding:58px 20px 74px;gap:0}.hero-copy h1{font-size:clamp(2.8rem,12vw,4.3rem)}.hero-copy>p{font-size:.98rem}.brain-stage{min-height:390px;transform:scale(.88);margin:-5px auto}.brain-core{width:190px;height:215px}.orbit-one{width:330px;height:160px}.orbit-two{width:350px;height:200px}.orbit-three{width:270px;height:320px}.label-top{right:-3%}.label-bottom{left:-1%}.stimulate-button{bottom:0}.landing-section{padding:70px 18px}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:210px}.interactive-strip{grid-template-columns:1fr;margin:0 18px 65px;padding:30px 24px}.mini-network{min-height:180px}.landing-cta{padding:75px 18px}.landing-footer{padding:20px 18px;gap:12px;flex-wrap:wrap}.neural-net{gap:8px;padding:25px 0}.neuron{width:30px;height:30px}.page-actions{align-items:stretch}.page-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.progress-track{height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#668bf0,#68d9bb);transition:width .25s ease}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:8px}
+.result-grid>div{padding:10px 5px;border-radius:10px;background:var(--bg-2);display:grid;gap:3px}
+.result-grid span{font-size:.75rem;color:var(--muted)}
+.teach-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.teach-item{min-width:0;text-align:center;padding:10px 5px;border-radius:12px;background:var(--bg-2);display:grid;gap:8px}
+.teach-item>div{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.label-button{padding:5px 7px;border-radius:7px;border:1px solid var(--line);color:var(--muted);font-size:.72rem;background:transparent}
+.label-button:hover,.label-selected{background:rgba(120,167,255,.18);border-color:var(--blue);color:#fff}
+.task-progress{display:flex;gap:8px}
+.task-progress span{height:8px;flex:1;border-radius:8px;background:var(--bg-2)}
+.task-progress span.task-done{background:var(--green)}
+.memory-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.memory-stats>div{display:grid;gap:3px;padding:10px;border-radius:12px;background:var(--bg-2)}
+.memory-stats strong{font-size:.75rem;color:var(--muted)}
+.memory-stats span{font:700 1.35rem var(--display)}
+.memory-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.memory-tile{min-width:0;min-height:95px;padding:12px 5px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font-size:1.8rem;display:grid;place-items:center;gap:4px;transition:transform .2s,background .2s,border-color .2s}
+.memory-tile:enabled:hover{transform:translateY(-3px);border-color:var(--blue)}
+.memory-tile small{font-size:.62rem;line-height:1.2;color:var(--muted)}
+.memory-tile-active{background:var(--blue-deep);border-color:#a8c7ff;color:white;box-shadow:0 0 24px rgba(120,167,255,.55);transform:scale(1.04)}
+.memory-tile-active small{color:white}
+.memory-status{min-height:28px;font-weight:600;color:#b8caff}
+@media(max-width:640px){.teach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.memory-tile{min-height:84px}.memory-tile small{font-size:.58rem}}
