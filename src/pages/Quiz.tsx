@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 type Q = { q: string; options: string[]; answer: number; explain: string; category: string };
 
@@ -105,7 +106,7 @@ export function Quiz() {
           <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" onClick={start}>Try again</button>
             <button className="btn btn-ghost" onClick={() => setStarted(false)}>Change category</button>
-            <a href="/learn" className="btn btn-ghost">Learn more</a>
+            <Link to="/result" state={{ score, total: filtered.length, category }} className="btn btn-ghost">View learning summary ↗</Link><Link to="/learn" className="btn btn-ghost">Learn more</Link>
           </div>
         </div>
       </div>
