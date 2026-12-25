@@ -6,6 +6,9 @@ const BRAIN_PARTS = [
   { id: 'amygdala', name: 'Amygdala', emoji: '⚡', desc: 'This part handles emotions like fear and excitement. It helps you remember things that matter to you.', fun: 'It is shaped like an almond.' },
   { id: 'cerebellum', name: 'Cerebellum', emoji: '🔄', desc: 'This part helps you move and balance. It also helps you learn physical skills like riding a bike.', fun: 'It has more neurons than the rest of your brain combined.' },
   { id: 'neurons', name: 'Neurons', emoji: '✨', desc: 'These are the tiny cells that send signals. You have about 86 billion of them. They connect to form pathways.', fun: 'Each neuron can connect to 10,000 others.' },
+  { id: 'corpus', name: 'Corpus callosum', emoji: '🌉', desc: 'This thick band connects the left and right sides of your brain. It lets them share information.', fun: 'It contains about 200 million nerve fibers.' },
+  { id: 'thalamus', name: 'Thalamus', emoji: '📡', desc: 'This part acts like a relay station. It sends sensory information to the right parts of the brain.', fun: 'It processes almost all your senses except smell.' },
+  { id: 'occipital', name: 'Occipital lobe', emoji: '👁️', desc: 'This part processes what you see. It turns light into images in your mind.', fun: 'It is at the very back of your brain.' },
 ];
 
 export function Learn() {

@@ -21,15 +21,19 @@ export function Landing() {
           <div className="grid-3">
             <div className="card">
               <h3>Learn</h3>
-              <p>Explore parts of the brain and see how they help you learn and remember.</p>
+              <p>Explore 8 parts of the brain and see how they help you learn and remember.</p>
             </div>
             <div className="card">
               <h3>Train</h3>
-              <p>Train a small AI and watch it learn, just like your brain does.</p>
+              <p>Train a small AI on 3 different tasks and teach it yourself.</p>
+            </div>
+            <div className="card">
+              <h3>Memory</h3>
+              <p>Play a memory game that trains your hippocampus.</p>
             </div>
             <div className="card">
               <h3>Quiz</h3>
-              <p>Test what you know and get a simple explanation of any wrong answer.</p>
+              <p>Test what you know across 12 questions in 4 categories.</p>
             </div>
           </div>
         </section>

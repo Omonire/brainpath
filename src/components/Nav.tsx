@@ -8,6 +8,7 @@ export function Nav() {
         <nav className="nav-links">
           <Link to="/learn">Learn</Link>
           <Link to="/train">Train</Link>
+          <Link to="/memory">Memory</Link>
           <Link to="/quiz">Quiz</Link>
         </nav>
         <Link to="/quiz" className="nav-cta">Start</Link>
