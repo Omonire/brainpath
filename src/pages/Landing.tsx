@@ -42,10 +42,10 @@ export function Landing() {
           <button className="stimulate-button" onClick={stimulate}>⚡ Send a neural signal</button>
           <a
             className="model-credit"
-            href="https://github.com/StarKnightt/brain-explorer"
+            href="https://openneuro.org/datasets/ds006128/versions/1.0.11"
             target="_blank"
             rel="noreferrer"
-          >3D anatomy: OpenNeuro atlas · CC0</a>
+          >Anatomy atlas: OpenNeuro ds006128 · CC0 1.0</a>
         </div>
         <div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
       </section>
