@@ -40,12 +40,7 @@ export function Landing() {
           <div className="float-label label-top"><span className="label-pulse" /> ELECTRICAL ACTIVITY</div>
           <div className="float-label label-bottom">CEREBRUM <small>cortical pathways</small></div>
           <button className="stimulate-button" onClick={stimulate}>⚡ Send a neural signal</button>
-          <a
-            className="model-credit"
-            href="https://openneuro.org/datasets/ds006128/versions/1.0.11"
-            target="_blank"
-            rel="noreferrer"
-          >Anatomy atlas: OpenNeuro ds006128 · CC0 1.0</a>
+          <span className="model-credit">BRAINPATH ORIGINAL · PROCEDURAL CORTEX</span>
         </div>
         <div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
       </section>
