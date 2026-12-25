@@ -1,150 +1,76 @@
-import { useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const ITEMS = [
-  { id: 'hippocampus', emoji: '🧠', name: 'Hippocampus' },
-  { id: 'prefrontal', emoji: '🎯', name: 'Prefrontal cortex' },
-  { id: 'amygdala', emoji: '⚡', name: 'Amygdala' },
-  { id: 'cerebellum', emoji: '🔄', name: 'Cerebellum' },
-  { id: 'neurons', emoji: '✨', name: 'Neurons' },
+const ITEMS=[
+ {id:'hippocampus',emoji:'🧠',name:'Hippocampus'},
+ {id:'prefrontal',emoji:'🎯',name:'Prefrontal cortex'},
+ {id:'amygdala',emoji:'⚡',name:'Amygdala'},
+ {id:'cerebellum',emoji:'🔄',name:'Cerebellum'},
+ {id:'neurons',emoji:'✨',name:'Neurons'},
 ];
 
-export function Memory() {
-  const [sequence, setSequence] = useState<string[]>([]);
-  const [userSeq, setUserSeq] = useState<string[]>([]);
+export function Memory(){
+ const [sequence,setSequence]=useState<string[]>([]);
+ const [userSeq,setUserSeq]=useState<string[]>([]);
+ const [active,setActive]=useState<string|null>(null);
+ const [score,setScore]=useState(0);
+ const [best,setBest]=useState(0);
+ const [status,setStatus]=useState<'idle'|'showing'|'input'|'correct'|'wrong'>('idle');
+ const [level,setLevel]=useState(1);
+ const timers=useRef<number[]>([]);
+ const clearTimers=()=>{timers.current.forEach(timer=>{window.clearTimeout(timer);window.clearInterval(timer)});timers.current=[]};
 
-  const [active, setActive] = useState<string | null>(null);
-  const [score, setScore] = useState(0);
-  const [best, setBest] = useState(0);
-  const [status, setStatus] = useState<'idle' | 'showing' | 'input' | 'correct' | 'wrong'>('idle');
-  const [level, setLevel] = useState(1);
+ useEffect(()=>()=>clearTimers(),[]);
 
-  const startGame = useCallback(() => {
-    const first = ITEMS[Math.floor(Math.random() * ITEMS.length)].id;
-    setSequence([first]);
-    setUserSeq([]);
-    setScore(0);
-    setLevel(1);
-    setStatus('showing');
-    showSequence([first]);
-  }, []);
+ const showSequence=(seq:string[])=>{
+  clearTimers();let index=0;
+  const interval=window.setInterval(()=>{
+   if(index<seq.length){
+    const current=seq[index];setActive(current);
+    const off=window.setTimeout(()=>setActive(null),420);timers.current.push(off);
+    index++;
+   }else{
+    window.clearInterval(interval);
+    setStatus('input');
+   }
+  },650);
+  timers.current.push(interval);
+ };
 
-  const showSequence = (seq: string[]) => {
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < seq.length) {
-        setActive(seq[i]);
-        setTimeout(() => setActive(null), 400);
-        i++;
-      } else {
-        clearInterval(interval);
-        setStatus('input');
-      }
-    }, 600);
-  };
+ const startGame=()=>{
+  clearTimers();
+  const first=ITEMS[Math.floor(Math.random()*ITEMS.length)].id;
+  setSequence([first]);setUserSeq([]);setScore(0);setLevel(1);setActive(null);setStatus('showing');
+  showSequence([first]);
+ };
 
-  const handleClick = (id: string) => {
-    if (status !== 'input') return;
-    const next = [...userSeq, id];
-    setUserSeq(next);
-    if (next.length === sequence.length) {
-      // check
-      const correct = next.every((v, i) => v === sequence[i]);
-      if (correct) {
-        setStatus('correct');
-        const newScore = score + sequence.length;
-        setScore(newScore);
-        if (newScore > best) setBest(newScore);
-        // next level
-        setTimeout(() => {
-          const extra = ITEMS[Math.floor(Math.random() * ITEMS.length)].id;
-          const newSeq = [...sequence, extra];
-          setSequence(newSeq);
-          setUserSeq([]);
-          setLevel((l) => l + 1);
-          setStatus('showing');
-          showSequence(newSeq);
-        }, 1000);
-      } else {
-        setStatus('wrong');
-      }
-    }
-  };
+ const handleClick=(id:string)=>{
+  if(status!=='input')return;
+  const next=[...userSeq,id];setUserSeq(next);
+  if(next.length!==sequence.length)return;
+  const correct=next.every((value,index)=>value===sequence[index]);
+  if(!correct){setStatus('wrong');return}
+  setStatus('correct');
+  const newScore=score+sequence.length;setScore(newScore);setBest(value=>Math.max(value,newScore));
+  const nextLevel=window.setTimeout(()=>{
+   const extra=ITEMS[Math.floor(Math.random()*ITEMS.length)].id;
+   const newSequence=[...sequence,extra];
+   setSequence(newSequence);setUserSeq([]);setLevel(value=>value+1);setStatus('showing');
+   showSequence(newSequence);
+  },900);
+  timers.current.push(nextLevel);
+ };
 
-  const reset = () => {
-    setSequence([]);
-    setUserSeq([]);
-    setStatus('idle');
-    setScore(0);
-    setLevel(1);
-  };
+ const reset=()=>{clearTimers();setSequence([]);setUserSeq([]);setActive(null);setStatus('idle');setScore(0);setLevel(1)};
 
-  return (
-    <div className="page">
-      <div className="container" style={{ maxWidth: 600 }}>
-        <h1>Memory game</h1>
-        <p style={{ marginBottom: 24 }}>
-          Watch the sequence of brain parts, then repeat it. This trains your hippocampus — the memory part of
-          your brain. AI uses the same idea: it remembers patterns from training data.
-        </p>
-
-        <div className="card" style={{ textAlign: 'center', marginBottom: 24 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-around', marginBottom: 16 }}>
-            <div><strong>Level:</strong> {level}</div>
-            <div><strong>Score:</strong> {score}</div>
-            <div><strong>Best:</strong> {best}</div>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8, marginBottom: 16 }}>
-            {ITEMS.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleClick(item.id)}
-                style={{
-                  padding: 12,
-                  borderRadius: 8,
-                  border: '2px solid',
-                  borderColor: active === item.id ? 'var(--blue)' : 'var(--bg-2)',
-                  background: active === item.id ? 'var(--blue)' : 'var(--bg-2)',
-                  color: active === item.id ? '#fff' : 'var(--ink)',
-                  cursor: status === 'input' ? 'pointer' : 'default',
-                  fontSize: '1.5rem',
-                }}
-                disabled={status !== 'input'}
-              >
-                {item.emoji}
-              </button>
-            ))}
-          </div>
-
-          <p style={{ fontSize: '0.9rem', color: 'var(--text-2)' }}>
-            {status === 'idle' && 'Click "Start" to begin.'}
-            {status === 'showing' && 'Watch the sequence...'}
-            {status === 'input' && `Repeat the sequence (${userSeq.length}/${sequence.length})`}
-            {status === 'correct' && 'Correct! Next level...'}
-            {status === 'wrong' && 'Wrong! Game over.'}
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', gap: 16, justifyContent: 'center', marginBottom: 24 }}>
-          {status === 'idle' || status === 'wrong' ? (
-            <button className="btn btn-primary" onClick={startGame}>
-              {status === 'wrong' ? 'Try again' : 'Start'}
-            </button>
-          ) : null}
-          {status === 'wrong' && (
-            <button className="btn btn-ghost" onClick={reset}>Reset</button>
-          )}
-        </div>
-
-        <div className="card">
-          <h3>How this connects to your brain and AI</h3>
-          <p style={{ fontSize: '0.9rem' }}>
-            Your hippocampus stores sequences of events. When you repeat a pattern, the connections between
-            neurons get stronger. AI does the same: it stores patterns from training examples and gets better
-            at recognizing them. Both need repetition to remember.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
+ return <div className="page"><div className="container" style={{maxWidth:680}}>
+  <div className="page-intro"><span className="eyebrow">MEMORY CHALLENGE</span><h1>Memory game</h1></div>
+  <p style={{marginBottom:24}}>Watch the sequence of brain-part symbols, then repeat it in the same order. Each round adds one more step.</p>
+  <div className="card" style={{textAlign:'center',marginBottom:24}}>
+   <div className="memory-stats"><div><strong>Level</strong><span>{level}</span></div><div><strong>Score</strong><span>{score}</span></div><div><strong>Best</strong><span>{best}</span></div></div>
+   <div className="memory-grid">{ITEMS.map(item=><button key={item.id} className={`memory-tile ${active===item.id?'memory-tile-active':''}`} onClick={()=>handleClick(item.id)} disabled={status!=='input'} aria-label={item.name}>{item.emoji}<small>{item.name}</small></button>)}</div>
+   <p className="memory-status" aria-live="polite">{status==='idle'&&'Press start when you are ready.'}{status==='showing'&&'Watch carefully…'}{status==='input'&&`Your turn · ${userSeq.length} of ${sequence.length}`}{status==='correct'&&'Correct! Get ready for the next level.'}{status==='wrong'&&'That sequence did not match. Give it another try.'}</p>
+  </div>
+  <div className="page-actions" style={{marginBottom:24}}>{status==='idle'||status==='wrong'?<button className="btn btn-primary" onClick={startGame}>{status==='wrong'?'Try again':'Start game ↗'}</button>:null}{status!=='idle'&&<button className="btn btn-ghost" onClick={reset}>Reset game</button>}</div>
+  <div className="card"><h3>How this connects to learning</h3><p style={{fontSize:'.9rem'}}>Remembering a sequence involves several brain systems, including the hippocampus. Recalling and practicing information can help strengthen memory over time.</p></div>
+ </div></div>;
 }
