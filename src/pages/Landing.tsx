@@ -76,7 +76,7 @@ export function Landing() {
           <span className="eyebrow">A QUICK EXPERIMENT</span>
           <h2>Learning is a series of <em>connections.</em></h2>
           <p>Tap the button to send a signal through the network. Each pulse lights up a different node — a tiny visual metaphor for connected ideas.</p>
-          <button className="btn btn-primary" onClick={stimulate}>Send a signal <span>↗</span></button>
+          <Link to="/learn" className="btn btn-primary">Send a signal <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="mini-network" aria-hidden="true">
           {Array.from({ length: 9 }, (_, i) => <span key={i} className={'mini-node mini-' + i + ((pulse || activeNode === i % 6) ? ' mini-lit' : '')} />)}
