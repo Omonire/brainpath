@@ -28,6 +28,39 @@ function corticalPoint(side: number, theta: number, phi: number) {
   );
 }
 
+function makeCerebellum() {
+  const rows = 44;
+  const columns = 88;
+  const positions: number[] = [];
+  const indices: number[] = [];
+  for (let row = 0; row <= rows; row++) {
+    const theta = .025 + (Math.PI - .05) * row / rows;
+    for (let column = 0; column <= columns; column++) {
+      const phi = Math.PI * 2 * column / columns;
+      const folia = Math.sin(theta * 29 + Math.sin(phi * 3) * 1.8) * .018
+        + Math.sin(phi * 19 + theta * 2) * .009;
+      const radius = 1 + folia;
+      positions.push(
+        Math.sin(theta) * Math.cos(phi) * .58 * radius,
+        Math.cos(theta) * .34 * radius,
+        Math.sin(theta) * Math.sin(phi) * .39 * radius,
+      );
+    }
+  }
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      const a = row * (columns + 1) + column;
+      const b = a + columns + 1;
+      indices.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 function makeCortex(side: number) {
   const rows = 84;
   const columns = 76;
@@ -106,6 +139,7 @@ function CorticalWiring({ boost }: NeuralBrainProps) {
 
 function BrainAnatomy({ boost }: NeuralBrainProps) {
   const cortex = useMemo(() => [makeCortex(-1), makeCortex(1)], []);
+  const cerebellum = useMemo(() => makeCerebellum(), []);
   return (
     <group>
       {cortex.map((geometry, index) => (
@@ -121,9 +155,8 @@ function BrainAnatomy({ boost }: NeuralBrainProps) {
         </mesh>
       ))}
 
-      <mesh position={[0, -.66, -.52]} rotation={[-.12, 0, 0]} scale={[.58, .34, .39]} castShadow receiveShadow>
-        <sphereGeometry args={[1, 48, 32]} />
-        <meshPhysicalMaterial color="#bd7189" roughness={.78} clearcoat={.08} />
+      <mesh geometry={cerebellum} position={[0, -.66, -.52]} rotation={[-.12, 0, 0]} castShadow receiveShadow>
+        <meshPhysicalMaterial color="#bd7189" roughness={.78} clearcoat={.08} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[0, -1.12, -.13]} rotation={[.08, 0, -.04]} castShadow receiveShadow>
         <cylinderGeometry args={[.105, .19, .78, 32, 1]} />
