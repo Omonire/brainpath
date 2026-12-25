@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { NeuralBrain } from '../components/NeuralBrain';
 
 const FEATURES = [
   { icon: '🧠', title: 'Explore the brain', body: 'Discover the parts that help you focus, remember and learn.', to: '/learn', action: 'Explore' },
@@ -34,27 +35,17 @@ export function Landing() {
           <div className="hero-proof"><span className="proof-line" /> Learn by exploring, experimenting and playing.</div>
         </div>
 
-        <div className="brain-stage" aria-label="Interactive 3D-style neural network illustration">
-          <div className="stage-orbit orbit-one" />
-          <div className="stage-orbit orbit-two" />
-          <div className="stage-orbit orbit-three" />
-          <div className={`brain-core ${pulse ? 'brain-pulse' : ''}`}>
-            <div className="brain-fold fold-a" /><div className="brain-fold fold-b" />
-            <div className="brain-fold fold-c" /><div className="brain-fold fold-d" />
-            <div className="brain-center">B<span>·</span></div>
-          </div>
-          {Array.from({ length: 6 }, (_, i) => (
-            <button
-              key={i}
-              className={`neural-node node-${i} ${activeNode === i ? 'node-active' : ''}`}
-              onClick={() => { setActiveNode(i); stimulate(); }}
-              aria-label={`Activate neural node ${i + 1}`}
-              title="Activate this neural node"
-            ><span /></button>
-          ))}
-          <div className="float-label label-top"><span className="label-pulse" /> NEURAL ACTIVITY</div>
-          <div className="float-label label-bottom">86B <small>neurons, approximately</small></div>
-          <button className="stimulate-button" onClick={stimulate}>⚡ Stimulate a connection</button>
+        <div className="brain-stage" aria-label="Interactive anatomical brain illustration">
+          <NeuralBrain boost={pulse} />
+          <div className="float-label label-top"><span className="label-pulse" /> ELECTRICAL ACTIVITY</div>
+          <div className="float-label label-bottom">CEREBRUM <small>cortical pathways</small></div>
+          <button className="stimulate-button" onClick={stimulate}>⚡ Send a neural signal</button>
+          <a
+            className="model-credit"
+            href="https://github.com/StarKnightt/brain-explorer"
+            target="_blank"
+            rel="noreferrer"
+          >3D anatomy: OpenNeuro atlas · CC0</a>
         </div>
         <div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
       </section>
@@ -70,7 +61,7 @@ export function Landing() {
             <button
               type="button"
               key={feature.title}
-              className={`feature-card ${activeFeature === index ? 'feature-active' : ''}`}
+              className={'feature-card ' + (activeFeature === index ? 'feature-active' : '')}
               onMouseEnter={() => setActiveFeature(index)}
               onFocus={() => setActiveFeature(index)}
               onClick={() => setActiveFeature(index)}
@@ -93,7 +84,7 @@ export function Landing() {
           <button className="btn btn-primary" onClick={stimulate}>Send a signal <span>↗</span></button>
         </div>
         <div className="mini-network" aria-hidden="true">
-          {Array.from({ length: 9 }, (_, i) => <span key={i} className={`mini-node mini-${i} ${pulse || activeNode === i % 6 ? 'mini-lit' : ''}`} />)}
+          {Array.from({ length: 9 }, (_, i) => <span key={i} className={'mini-node mini-' + i + ((pulse || activeNode === i % 6) ? ' mini-lit' : '')} />)}
           <div className="mini-network-caption">SIGNAL {pulse ? 'TRAVELLING…' : 'READY'}</div>
         </div>
       </section>
